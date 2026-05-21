@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop plswork</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #161616;
+      --surface2: #1f1f1f;
+      --border: #2a2a2a;
+      --accent: #e8ff00;
+      --accent2: #ff4d00;
+      --text: #f0f0f0;
+      --text-muted: #666;
+      --text-dim: #999;
+      --success: #00ff88;
+      --danger: #ff3b3b;
+      --radius: 2px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,255,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,255,0,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(14,14,14,0.95);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      display: block;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: all 0.15s;
+      text-transform: uppercase;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #fff;
+      border-color: #fff;
+      color: #000;
+    }
+
+    .btn-danger {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 10px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 0;
+      min-height: calc(100vh - 73px);
+    }
+
+    .left-panel {
+      border-right: 1px solid var(--border);
+      padding: 32px 32px 32px 0;
+    }
+
+    .right-panel {
+      padding: 32px 0 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    input, select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    select option {
+      background: var(--surface2);
+    }
+
+    .products-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .count-badge {
+      background: var(--accent);
+      color: #000;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .products-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .products-table th {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .products-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(42,42,42,0.5);
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    .product-row {
+      transition: background 0.15s;
+    }
+
+    .product-row:hover {
+      background: var(--surface);
+    }
+
+    .product-row.editing {
+      background: rgba(232,255,0,0.04);
+      outline: 1px solid rgba(232,255,0,0.2);
+    }
+
+    .product-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .product-price {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .product-category {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .product-qty {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+
+    .empty-state p {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .history-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .history-list {
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .history-list::-webkit-scrollbar { width: 3px; }
+    .history-list::-webkit-scrollbar-track { background: transparent; }
+    .history-list::-webkit-scrollbar-thumb { background: var(--border); }
+
+    .history-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(42,42,42,0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+      transition: background 0.1s;
+    }
+
+    .history-item:last-child {
+      background: rgba(232,255,0,0.05);
+      color: var(--text);
+    }
+
+    .history-item:last-child .hist-dot {
+      background: var(--accent);
+    }
+
+    .hist-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .hist-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .undo-redo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .undo-redo-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .undo-redo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .undo-redo-btns .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      padding: 12px 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+      border-radius: var(--radius);
+      animation: slideIn 0.2s ease;
+      max-width: 300px;
+    }
+
+    .toast.error { border-left-color: var(--danger); }
+    .toast.success { border-left-color: var(--success); }
+
+    @keyframes slideIn {
+      from { transform: translateX(20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .edit-input {
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 6px 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      border-radius: var(--radius);
+      width: 100%;
+      outline: none;
+    }
+
+    .pattern-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .pattern-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .pattern-roles {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .role {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .role-tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      padding: 2px 6px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .role-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">
+        Shop plswork
+        <span>memento mori</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn" onclick="resetAll()">⟳ Сбросить</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="main-grid">
+
+    <div class="left-panel">
+      <div class="section-label">Добавить товар</div>
+
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Название товара</label>
+            <input type="text" id="name" placeholder="Например: Ноутбук Apple M3">
+          </div>
+          <div class="form-group">
+            <label>Цена (₸)</label>
+            <input type="number" id="price" placeholder="0" min="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label>Количество</label>
+            <input type="number" id="quantity" placeholder="0" min="0">
+          </div>
+          <div class="form-group full">
+            <label>Категория</label>
+            <select id="category">
+              <option value="">— Выберите категорию —</option>
+              <option value="Электроника">Электроника</option>
+              <option value="Одежда">Одежда</option>
+              <option value="Продукты">Продукты</option>
+              <option value="Мебель">Мебель</option>
+              <option value="Книги">Книги</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="addProduct()" style="width:100%">+ Добавить товар</button>
+      </div>
+
+      <div class="products-header">
+        <div class="section-label" style="margin:0; flex:1">Список товаров</div>
+        <span class="count-badge" id="count-badge">0</span>
+      </div>
+
+      <div id="products-container">
+        <div class="empty-state">
+          <div class="icon">📦</div>
+          <p>Товаров пока нет<br>Добавьте первый товар выше</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+
+      <div class="undo-redo-card">
+        <div class="undo-redo-title">Управление состоянием</div>
+        <div class="undo-redo-btns">
+          <button class="btn" id="undo-btn" onclick="undo()" disabled>
+            ← Отменить
+          </button>
+          <button class="btn" id="redo-btn" onclick="redo()" disabled>
+            Повторить →
+          </button>
+        </div>
+      </div>
+
+      <div class="history-card">
+        <div class="history-header">
+          <span class="history-title">История снимков (Memento)</span>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-item">
+            <div class="hist-dot"></div>
+            <span>Начальное состояние</span>
+            <span class="hist-num">#1</span>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+  const CATEGORIES = {
+    'Электроника': '#4a9eff',
+    'Одежда': '#ff6b9d',
+    'Продукты': '#00cc66',
+    'Мебель': '#ffaa00',
+    'Книги': '#aa88ff',
+    'Спорт': '#ff6600',
+    'Другое': '#888',
+    '': '#555',
+  };
+
+  let editingIndex = null;
+
+  async function api(method, url, body=null) {
+    const opts = { method, headers: {'Content-Type': 'application/json'} };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(url, opts);
+    return res.json();
+  }
+
+  async function loadState() {
+    const data = await api('GET', '/api/state');
+    renderProducts(data.products);
+    renderHistory(data.history);
+    setUndoRedo(data.can_undo, data.can_redo);
+  }
+
+  async function addProduct() {
+    const name = document.getElementById('name').value.trim();
+    const price = document.getElementById('price').value;
+    const quantity = document.getElementById('quantity').value;
+    const category = document.getElementById('category').value;
+
+    if (!name) { toast('Введите название товара', 'error'); return; }
+    if (!price || price < 0) { toast('Введите корректную цену', 'error'); return; }
+    if (!quantity || quantity < 0) { toast('Введите количество', 'error'); return; }
+    if (!category) { toast('Выберите категорию', 'error'); return; }
+
+    const data = await api('POST', '/api/product', {name, price, category, quantity});
+    if (data.success) {
+      renderProducts(data.products);
+      const state = await api('GET', '/api/state');
+      renderHistory(state.history);
+      setUndoRedo(state.can_undo, state.can_redo);
+      clearForm();
+      toast(`Товар "${name}" добавлен`, 'success');
+    }
+  }
+
+  async function deleteProduct(index) {
+    const data = await api('DELETE', `/api/product/${index}`);
+    if (data.success) {
+      renderProducts(data.products);
+      const state = await api('GET', '/api/state');
+      renderHistory(state.history);
+      setUndoRedo(state.can_undo, state.can_redo);
+      toast('Товар удалён', '');
+    }
+  }
+
+  async function saveEdit(index) {
+    const row = document.querySelector(`[data-index="${index}"]`);
+    const inputs = row.querySelectorAll('.edit-input');
+
+    const name = inputs[0].value.trim();
+    const category = inputs[1].value;
+    const price = inputs[2].value;
+    const quantity = inputs[3].value;
+
+    if (!name) {
+      toast('Введите название', 'error');
+      return;
+    }
+
+    const data = await api('PUT', `/api/product/${index}`, {
+      name,
+      price,
+      category,
+      quantity
+    });
+
+    if (data.success) {
+      editingIndex = null;
+
+      renderProducts(data.products);
+
+      const state = await api('GET', '/api/state');
+
+      renderHistory(state.history);
+      setUndoRedo(state.can_undo, state.can_redo);
+
+      toast(`Товар обновлён`, 'success');
+    } else {
+      toast(data.error || 'Ошибка обновления', 'error');
+    }
+  }
+
+  async function undo() {
+    const data = await api('POST', '/api/undo');
+    if (data.success) {
+      renderProducts(data.products);
+      renderHistory(data.history);
+      setUndoRedo(data.can_undo, data.can_redo);
+      editingIndex = null;
+      toast('Действие отменено ←', '');
+    } else {
+      toast('Нечего отменять', 'error');
+    }
+  }
+
+  async function redo() {
+    const data = await api('POST', '/api/redo');
+    if (data.success) {
+      renderProducts(data.products);
+      renderHistory(data.history);
+      setUndoRedo(data.can_undo, data.can_redo);
+      editingIndex = null;
+      toast('Действие повторено →', '');
+    } else {
+      toast('Нечего повторять', 'error');
+    }
+  }
+
+  async function resetAll() {
+    await api('POST', '/api/reset');
+    editingIndex = null;
+    clearForm();
+    await loadState();
+    toast('Состояние сброшено', '');
+  }
+
+  function renderProducts(products) {
+    document.getElementById('count-badge').textContent = products.length;
+    const container = document.getElementById('products-container');
+
+    if (!products.length) {
+      container.innerHTML = `<div class="empty-state">
+        <p>Товаров пока нет<br>Добавьте первый товар выше</p>
+      </div>`;
+      return;
+    }
+
+    let html = `<table class="products-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Название</th>
+          <th>Категория</th>
+          <th>Цена</th>
+          <th>Кол-во</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>`;
+
+    products.forEach((p, i) => {
+      const isEditing = editingIndex === i;
+      const catColor = CATEGORIES[p.category] || '#888';
+
+      if (isEditing) {
+        html += `<tr class="product-row editing" data-index="${i}">
+          <td><span style="font-family:Space Mono;font-size:11px;color:var(--text-muted)">${i+1}</span></td>
+          <td><input class="edit-input" value="${p.name}"></td>
+          <td>
+            <select class="edit-input">
+              ${['Электроника','Одежда','Продукты','Мебель','Книги','Спорт','Другое'].map(c =>
+                `<option ${c===p.category?'selected':''}>${c}</option>`).join('')}
+            </select>
+          </td>
+          <td><input class="edit-input" type="number" value="${p.price}" min="0" step="0.01"></td>
+          <td><input class="edit-input" type="number" value="${p.quantity}" min="0"></td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn btn-sm btn-accent" onclick="saveEdit(${i})">✓</button>
+              <button class="btn btn-sm" onclick="cancelEdit()">✕</button>
+            </div>
+          </td>
+        </tr>`;
+      } else {
+        html += `<tr class="product-row" data-index="${i}">
+          <td><span style="font-family:Space Mono;font-size:11px;color:var(--text-muted)">${i+1}</span></td>
+          <td class="product-name">${escHtml(p.name)}</td>
+          <td><span class="product-category" style="border-color:${catColor};color:${catColor}">${escHtml(p.category)}</span></td>
+          <td class="product-price">${formatPrice(p.price)}</td>
+          <td class="product-qty">${p.quantity} шт</td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn btn-sm" onclick="startEdit(${i})">✎ Изм</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteProduct(${i})">✕</button>
+            </div>
+          </td>
+        </tr>`;
+      }
+    });
+
+    html += '</tbody></table>';
+    container.innerHTML = html;
+  }
+
+  function renderHistory(history) {
+    const list = document.getElementById('history-list');
+    if (!history.length) { list.innerHTML = ''; return; }
+    list.innerHTML = history.map((item, i) =>
+      `<div class="history-item">
+        <div class="hist-dot"></div>
+        <span>${escHtml(item)}</span>
+        <span class="hist-num">#${i+1}</span>
+      </div>`
+    ).join('');
+    list.scrollTop = list.scrollHeight;
+  }
+
+  function setUndoRedo(canUndo, canRedo) {
+    document.getElementById('undo-btn').disabled = !canUndo;
+    document.getElementById('redo-btn').disabled = !canRedo;
+  }
+
+  function startEdit(i) {
+    editingIndex = i;
+    api('GET', '/api/state').then(data => renderProducts(data.products));
+  }
+
+  function cancelEdit() {
+    editingIndex = null;
+    api('GET', '/api/state').then(data => renderProducts(data.products));
+  }
+
+  function clearForm() {
+    ['name','price','quantity'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('category').value = '';
+  }
+
+  function formatPrice(p) {
+    return new Intl.NumberFormat('ru-KZ', {style:'currency', currency:'KZT', maximumFractionDigits:0}).format(p);
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function toast(msg, type='') {
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    document.getElementById('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) { e.preventDefault(); redo(); }
+  });
+
+  loadState();
+</script>
+</body>
+</html>
